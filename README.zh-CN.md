@@ -12,9 +12,11 @@ Python 3.10 及以上，需包含 SQLite。运行时只用标准库。提供 Pyt
 
 ## 一分钟复现
 
-在源码根目录运行，无需安装或登录。
+从一个新目录开始，用下列命令下载并运行。无需安装依赖或登录。
 
 ```sh
+git clone --depth 1 https://github.com/bolingtong11-debug/retryfence.git
+cd retryfence
 python3 -m retryfence demo
 ```
 
@@ -24,6 +26,8 @@ python3 -m retryfence demo
 | 同一任务先检查 RetryFence | 1 |
 
 运行 `python3 -m examples.review_comment` 可以再试一次真实的 HTTP 断连。示例只监听本机回环地址，使用虚构的代码审查评论。服务端收下评论就断开，任务重启后先拦截重复请求，再通过独立查询找回同一条记录。可查看[示例代码](examples/review_comment.py)。
+
+[告诉我们你试到了哪一步](https://github.com/bolingtong11-debug/retryfence/issues/new?template=tryout.yml)。安装失败、说明看不懂也欢迎反馈。内容会公开，请用虚构示例。
 
 ## 用命令行试一遍
 

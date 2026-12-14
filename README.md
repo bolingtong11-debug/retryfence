@@ -10,10 +10,12 @@ Python 3.10+ with SQLite · No runtime dependencies · Python API and JSON CLI �
 
 ## Try the lost-reply experiment
 
-From a source checkout, run this without installing anything.
+From a fresh directory, clone the repository and run the demo. No package installation or account is required. Use `python` instead of `python3` if that is your Python 3.10+ command.
 
 ```sh
-python -m retryfence demo
+git clone --depth 1 https://github.com/bolingtong11-debug/retryfence.git
+cd retryfence
+python3 -m retryfence demo
 ```
 
 ```text
@@ -24,11 +26,13 @@ Offline demo  /  The receiver saved a message, but its reply was lost.
   After readback   accepted (0 pending)
 ```
 
-The in-memory receiver accepts every call and loses the first reply. Both counts come from the experiment. To reproduce an actual HTTP disconnect, run `python -m examples.review_comment`. It starts a temporary loopback server, submits a synthetic review and verifies its ID with a separate GET. [See the example](examples/review_comment.py).
+The in-memory receiver accepts every call and loses the first reply. Both counts come from the experiment. To reproduce an actual HTTP disconnect, run `python3 -m examples.review_comment`. It starts a temporary loopback server, submits a synthetic review and verifies its ID with a separate GET. [See the example](examples/review_comment.py).
+
+[Report what you saw](https://github.com/bolingtong11-debug/retryfence/issues/new?template=tryout.yml) · A failed setup or confusing step is useful feedback too. Issues are public. Please use synthetic examples.
 
 ## Add a guard to a Python job
 
-For installation from the source directory use `python -m pip install .` in a virtual environment. Run `python -m retryfence init reviews.db` **once** in a private directory. Give all workers the same absolute path in regular use.
+For installation from the source directory use `python3 -m pip install .` in a virtual environment. Run `python3 -m retryfence init reviews.db` **once** in a private directory. Give all workers the same absolute path in regular use.
 
 ```python
 from retryfence import Blocked, Evidence, Ledger
@@ -85,7 +89,7 @@ Use `resolve --dry-run` to check evidence without writing. See [the complete CLI
 ## Verify the source
 
 ```sh
-python -B -W error -m unittest discover -s tests -v
+python3 -B -W error -m unittest discover -s tests -v
 ```
 
 The suite exercises competing processes, abrupt exits on either side of a simulated effect, stale evidence, conflicting decisions, locked databases, immutable key bindings and a dropped HTTP connection. It requires no account or external API.

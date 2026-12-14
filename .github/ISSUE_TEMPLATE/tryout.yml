@@ -1,0 +1,33 @@
+name: "Tryout feedback · 试用反馈"
+description: "Share what worked or where you got stuck. 欢迎反馈实际结果或卡住的步骤。"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Use invented examples. Leave out real messages, ledger files, tokens, usernames and private URLs.
+        反馈会公开。请用虚构示例，别粘贴原始消息、账本、密钥、账号或私人链接。
+  - type: dropdown
+    id: step
+    attributes:
+      label: "Where did you get to? · 试到哪一步？"
+      options:
+        - "Reading or installing · 阅读或安装"
+        - "Offline demo · 离线演示"
+        - "HTTP example · 断连示例"
+        - "My own job · 接入自己的任务"
+        - "Other · 其他"
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: "What did you expect and what happened? · 预期和实际结果有什么区别？"
+      description: "Successes and failures are equally useful. 成功或失败都欢迎，一句话也可以。"
+      placeholder: "I tried ... I expected ... I saw ... / 我试了……原以为……实际……"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "OS and Python version (optional) · 操作系统和 Python 版本（选填）"
+      placeholder: "e.g. Linux, Python 3.12"
